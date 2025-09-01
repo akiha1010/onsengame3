@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>温泉ホームページ</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#background {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('onsen_photo.jpg') no-repeat center center;
+    background-size: cover;
+    z-index: 0;
+}
+
+#overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0); /* 初期は透明 */
+    z-index: 1;
+    pointer-events: none;
+    transition: background-color 0.3s;
+}
+</style>
+</head>
+<body>
+<div id="background"></div>
+<div id="overlay"></div>
+
+<script>
+const overlay = document.getElementById('overlay');
+
+// ゲームから濁り度を取得
+const muddy = localStorage.getItem('onsenMuddy') || 0;
+
+// 濁り具合に応じて黒フィルターの透明度を調整
+// 0: 濁ってない、1: 濁りMAX
+overlay.style.backgroundColor = `rgba(0,0,0,${muddy})`;
+</script>
+</body>
+</html>
